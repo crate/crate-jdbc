@@ -35,6 +35,7 @@ public abstract class BaseIntegrationTest {
     private static final String DEFAULT_CRATE_VERSION = "6.2.2";
 
     private static final CrateTestCluster TEST_CLUSTER;
+    private static final CrateTestServer SERVER;
 
     static {
         String url = System.getenv("CRATE_URL");
@@ -54,6 +55,7 @@ public abstract class BaseIntegrationTest {
             throw new ExceptionInInitializerError(e);
         }
         Runtime.getRuntime().addShutdownHook(new Thread(TEST_CLUSTER::after));
+        SERVER = TEST_CLUSTER.randomServer();
     }
 
     @BeforeEach
@@ -67,15 +69,11 @@ public abstract class BaseIntegrationTest {
     }
 
     static String crateHost() {
-        return server().crateHost();
+        return SERVER.crateHost();
     }
 
     static int psqlPort() {
-        return server().psqlPort();
-    }
-
-    private static CrateTestServer server() {
-        return TEST_CLUSTER.randomServer();
+        return SERVER.psqlPort();
     }
 
     static String getConnectionString() {
