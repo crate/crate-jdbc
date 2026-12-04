@@ -5,6 +5,9 @@ Changes for Crate Data JDBC Client
 Unreleased
 ==========
 
+2026/12/04 2.8.0
+================
+
 - Bumped the required JRE version to 11
 
 - Updated pgJDBC from 42.2.5 to 42.7.14, which brings pgJDBC's security fixes
