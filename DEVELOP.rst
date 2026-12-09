@@ -55,11 +55,9 @@ or for the standalong version which includes dependencies::
 
     $ ./gradlew publishJdbcStandalonePublicationToMavenLocal
 
-For the signing to work, you need to have the required (ascii) key and password
-configured under the following ENVIRONMENT variables:
-
- - `ORG_GRADLE_PROJECT_signingKey`          <- the private key in ascii format
- - `ORG_GRADLE_PROJECT_signingPassword`     <- the password for the private key
+Signing calls GnuPG, which signs with the default secret key of your keyring.
+To sign with another key, set Gradle's ``signing.gnupg.keyName`` property, for
+example in ``~/.gradle/gradle.properties``.
 
 
 Testing
@@ -128,10 +126,10 @@ the Maven repository.
 
 However, if you'd like to do this manually, you can run::
 
-    $ ./gradlew clean ublishToSonatype closeAndReleaseSonatypeStagingRepository
+    $ ./gradlew clean publishToSonatype closeAndReleaseSonatypeStagingRepository
 
-This requires you to have the required (ascii) key and password configured,
-see `Build, sign and publish the JAR files locally`_.
+This requires GnuPG with the signing key in your keyring, see
+`Build, sign and publish the JAR files locally`_.
 
 Archiving Docs Versions
 -----------------------
