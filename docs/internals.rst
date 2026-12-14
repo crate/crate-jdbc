@@ -23,8 +23,9 @@ While CrateDB is compatible with PostgreSQL on the wire protocol, it needs
 JDBC support for its SQL dialect, provided by the ``jdbc:crate://`` protocol
 identifier.
 
-- IDEs like `DataGrip`_ and `DBeaver`_ need this driver, because they would
-  otherwise emit SQL statements too specific to PostgreSQL.
+- Tools that read the database schema, like `DataGrip`_ and `DBeaver`_, need
+  this driver or pgJDBC 42.7.14. pgJDBC 42.7.15 cannot read the schema from
+  CrateDB, see `crate#20837`_.
 
 - The `Apache Flink JDBC Connector`_ needs this driver to not select the
   PostgreSQL dialect, see also `Apache Kafka, Apache Flink, and CrateDB`_.
@@ -79,6 +80,7 @@ features, see the specific code changes to the `PgConnection`_,
 .. _Apache Flink JDBC Connector: https://github.com/apache/flink-connector-jdbc
 .. _Apache Kafka, Apache Flink, and CrateDB: https://github.com/crate/cratedb-examples/tree/main/framework/flink
 .. _CallableStatement: https://docs.oracle.com/javase/8/docs/api/java/sql/CallableStatement.html
+.. _crate#20837: https://github.com/crate/crate/issues/20837
 .. _Dataiku: https://www.dataiku.com/
 .. _DataGrip: https://www.jetbrains.com/datagrip/
 .. _DataSource: https://docs.oracle.com/javase/8/docs/api/javax/sql/DataSource.html
