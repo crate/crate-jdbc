@@ -12,7 +12,7 @@ Unreleased
 - Updated pgJDBC from 42.7.14 to 42.7.15 and its security fixes, except the fix
   for CVE-2026-134844: its catalog queries use forms CrateDB does not run. The
   attack needs operators or types created by a user, which CrateDB does not
-  have.
+  support.
 
 2026/12/04 2.8.0
 ================
