@@ -5,6 +5,15 @@ Changes for Crate Data JDBC Client
 Unreleased
 ==========
 
+- Breaking: ``ssl`` accepts only ``true``, ``false`` or an empty value, so a
+  URL with ``ssl=on`` or ``ssl=1`` now fails. Replace it with
+  ``sslmode=prefer``, which is how such a URL connected before.
+
+- Updated pgJDBC from 42.7.14 to 42.7.15 and its security fixes, except the fix
+  for CVE-2026-134844: its catalog queries use forms CrateDB does not run. The
+  attack needs operators or types created by a user, which CrateDB does not
+  support.
+
 2026/12/04 2.8.0
 ================
 
