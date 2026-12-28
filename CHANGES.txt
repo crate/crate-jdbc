@@ -5,6 +5,9 @@ Changes for Crate Data JDBC Client
 Unreleased
 ==========
 
+2026/12/28 2.9.0
+================
+
 - Breaking: ``ssl`` accepts only ``true``, ``false`` or an empty value, so a
   URL with ``ssl=on`` or ``ssl=1`` now fails. Replace it with
   ``sslmode=prefer``, which is how such a URL connected before.
